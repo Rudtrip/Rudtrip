@@ -10,8 +10,8 @@
 
 <a href="https://github.com/Rudtrip?tab=repositories">
   <picture>
-    <source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/Rudtrip/Rudtrip/main/assets/github-stats-mobile.svg">
-    <img width="100%" src="./assets/github-stats.svg" alt="Публичные вклады за год по дням недели, активные дни, лучшая серия и языки открытых репозиториев">
+    <source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/Rudtrip/Rudtrip/refs/heads/main/assets/github-stats-mobile.svg">
+    <img width="100%" src="https://raw.githubusercontent.com/Rudtrip/Rudtrip/refs/heads/main/assets/github-stats.svg" alt="Публичные вклады за год по дням недели, активные дни, лучшая серия и языки открытых репозиториев">
   </picture>
 </a>
 
