@@ -1,46 +1,45 @@
-name: Generate streak card
+name: Update profile analytics
 
 on:
   schedule:
     - cron: "37 3 * * *"
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - ".github/workflows/streak.yml"
+      - "scripts/github-data.mjs"
+      - "scripts/render-analytics.mjs"
 
 permissions:
   contents: write
 
 concurrency:
-  group: streak-card
+  group: profile-analytics
   cancel-in-progress: true
 
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Generate static streak card
-        uses: DenverCoder1/github-readme-streak-stats@main
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          options: user=${{ github.repository_owner }}&theme=tokyonight&hide_border=true&background=0D1117&ring=7C3AED&fire=8B5CF6&currStreakLabel=A78BFA&sideLabels=C9D1D9&dates=8B949E
-          path: assets/streak.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          node-version: 22
 
-      - name: Commit generated card
-        shell: bash
+      - name: Render charts from the GitHub contribution calendar and public repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/render-analytics.mjs
+
+      - name: Publish changed charts
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/streak.svg
+          git add assets/github-stats.svg assets/github-stats-mobile.svg
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update streak card"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update GitHub profile charts"
             git pull --rebase origin main
             git push origin main
           fi
